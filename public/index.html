@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>海洋漂流瓶 | 拾一抹温柔，寄一缕思念</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌊 海洋漂流瓶 🌊</h1>
+    <!-- 扔瓶子区域 -->
+    <div class="throw-box">
+      <h3>🪶 扔一个心愿瓶</h3>
+      <input type="text" id="nickname" placeholder="请输入你的昵称" maxlength="10">
+      <textarea id="content" placeholder="把想说的话写在这里，扔向大海吧..." maxlength="200"></textarea>
+      <button id="throwBtn">扔瓶子</button>
+    </div>
+
+    <!-- 捡瓶子区域 -->
+    <div class="pick-box">
+      <h3>🔍 捡一个漂流瓶</h3>
+      <button id="pickBtn">点击捡瓶子</button>
+    </div>
+
+    <!-- 瓶子内容展示区域 -->
+    <div class="result-box" id="resultBox"></div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

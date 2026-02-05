@@ -1,0 +1,2 @@
+# 忽略Node.js依赖包
+node_modules/
