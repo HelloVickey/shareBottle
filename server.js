@@ -2,16 +2,17 @@
 const express = require('express');
 const fs = require('fs'); 
 const path = require('path'); 
+require('dotenv').config();
 
 const app = express();
-const PORT = 3000; 
+const PORT = process.env.PORT || 3000; 
 
 // -------------------------- 基础配置 --------------------------
 // 解析前端提交的JSON格式数据
 app.use(express.json());
 // 解析前端表单提交的数据
 app.use(express.urlencoded({ extended: true }));
-// 托管public目录下的前端静态资源，前端页面可通过 http://localhost:3000 直接访问
+// 托管public目录下的前端静态资源，前端页面可通过 http://localhost:${PORT} 直接访问
 app.use(express.static(path.join(__dirname, 'public')));
 
 // 定义JSON数据库文件路径
@@ -78,5 +79,5 @@ app.get('/api/pick', (req, res) => {
 // -------------------------- 启动服务 --------------------------
 app.listen(PORT, () => {
   console.log(`✅ 后端服务启动成功！访问地址：http://localhost:${PORT}`);
-  console.log(`✅ 接口测试地址：扔瓶子->POST http://localhost:3000/api/throw | 捡瓶子->GET http://localhost:3000/api/pick`);
+  console.log(`✅ 接口测试地址：扔瓶子->POST http://localhost:${PORT}/api/throw | 捡瓶子->GET http://localhost:${PORT}/api/pick`);
 });
