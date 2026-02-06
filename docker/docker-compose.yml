@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  sharebottle:
+    build:
+      context: ..
+      dockerfile: ./docker/Dockerfile
+    container_name: sharebottle
+    # 注入 .env.example 中的环境变量到容器
+    env_file:
+      - .env.example
+    # 端口绑定：
+    #   - 容器内部运行端口使用 PORT（默认 3000）
+    #   - 宿主机暴露端口使用 EXPOSE_PORT（默认与 PORT 相同，由启动脚本计算）
+    ports:
+      - "${EXPOSE_PORT:-3000}:${PORT:-3000}"
+    restart: unless-stopped
